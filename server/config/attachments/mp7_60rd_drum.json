@@ -1,0 +1,26 @@
+{
+  "id": "bb16a44aa61800ad2a1186fd",
+  "cloneFrom": "5ba26586d4351e44f824b340", // HK MP7 40-round mag
+  "name": "HK MP7 4.6x30 60-round magazine",
+  "shortName": "MP7 60",
+  "description": "An extended 60-round 4.6x30 magazine for the MP7 SMGs. Heavier and slower to load than the standard magazines.",
+  "handbookPrice": 21000,
+  "fleaPrice": 32000,
+  "bundle": "mp7extendedmag/mag_mp7_hk_46x30_60.bundle",
+  "capacity": 60,
+  "props": {
+    "Width": 2, // the drum hangs about 55 mm either side
+    "Weight": 0.32,
+    "Ergonomics": -7,
+    "LoadUnloadModifier": 10,
+    "CheckTimeModifier": 50, // +50% time to check it from the inventory
+    "MalfunctionChance": 0.08,
+    "magAnimationIndex": 2 // same as the 40-round, so the stock 40-round reload plays
+  },
+  "fitsIn": [
+    { "item": "5ba26383d4351e00334c93d9", "slot": "mod_magazine" }, // MP7A1
+    { "item": "5bd70322209c4d00d7167b8f", "slot": "mod_magazine" }  // MP7A2
+  ],
+  "loot": { "mirror": "5ba26586d4351e44f824b340", "factor": 0.25 }, // spawns where the 40-round mag does, at a quarter of its weight
+  "trader": { "trader": "mechanic", "loyalty": 4, "price": 24500, "assortId": "d1b93a73aeabe378f9fcb83b" }
+}

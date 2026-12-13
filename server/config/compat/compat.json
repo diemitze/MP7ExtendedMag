@@ -1,0 +1,6 @@
+[
+  // Let existing items accept more attachments. One entry per item and slot, e.g.:
+  // { "item": "5ba26383d4351e00334c93d9", "slot": "mod_scope", "allow": ["<attachment tpl>"] },
+  // Give an item a slot it does not have (the gun model also needs a matching mount point):
+  // { "item": "5ba26383d4351e00334c93d9", "slot": "mod_tactical_003", "createSlot": true, "allow": ["<tpl>"] }
+]

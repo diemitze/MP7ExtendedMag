@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <RootNamespace>MP7ExtendedMag</RootNamespace>
+    <AssemblyName>MP7ExtendedMag</AssemblyName>
+    <Version>0.1.0</Version>
+    <Authors>20fpsguy</Authors>
+    <Nullable>enable</Nullable>
+    <!-- Untested mod: deploy to the test install, never the play install. -->
+    <DeployDir Condition="'$(DeployDir)' == ''">D:\SPT 4.1 dev</DeployDir>
+    <ModDir>$(DeployDir)\SPT_Runtime\user\mods\MP7ExtendedMag</ModDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SPTarkov.Common" Version="4.1.0" />
+    <PackageReference Include="SPTarkov.DI" Version="4.1.0" />
+    <PackageReference Include="SPTarkov.Server.Core" Version="4.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ModBundles Include="bundles\**\*.bundle" />
+    <ModConfig Include="config\**\*.json" />
+  </ItemGroup>
+
+  <Target Name="Deploy" AfterTargets="Build" Condition="'$(NoDeploy)' != 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModDir)" />
+    <!-- Config is item definitions, not player tuning, so it is replaced wholesale. -->
+    <RemoveDir Directories="$(ModDir)\config" />
+    <Copy SourceFiles="@(ModConfig)" DestinationFiles="@(ModConfig->'$(ModDir)\config\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <!-- Items without a built bundle fall back to their clone's model. -->
+    <Copy SourceFiles="@(ModBundles)" DestinationFiles="@(ModBundles->'$(ModDir)\bundles\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="bundles.json" DestinationFolder="$(ModDir)" Condition="'@(ModBundles)' != ''" />
+    <Delete Files="$(ModDir)\bundles.json" Condition="'@(ModBundles)' == ''" />
+  </Target>
+</Project>

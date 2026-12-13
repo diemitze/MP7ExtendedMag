@@ -1,0 +1,17 @@
+*
+!.gitignore
+!client/
+!server/
+client/*
+!client/*.cs
+!client/*.csproj
+server/*
+!server/*.cs
+!server/*.csproj
+!server/Models/
+!server/Models/*.cs
+!server/config/
+!server/config/**
+!server/bundles/
+!server/bundles/**
+!server/bundles.json
