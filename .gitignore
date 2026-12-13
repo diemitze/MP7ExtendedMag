@@ -15,3 +15,8 @@ server/*
 !server/bundles/
 !server/bundles/**
 !server/bundles.json
+!previews/
+previews/*
+!previews/page/
+previews/page/*
+!previews/page/*.png
