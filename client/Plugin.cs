@@ -1,10 +1,10 @@
+using System.Linq;
+using System.Reflection;
 using BepInEx;
 using BepInEx.Configuration;
 using EFT;
 using HarmonyLib;
 using SPT.Reflection.Patching;
-using System.Linq;
-using System.Reflection;
 
 namespace MP7ExtendedMag.Client
 {
@@ -16,8 +16,12 @@ namespace MP7ExtendedMag.Client
 
         private void Awake()
         {
-            ReloadSpeed = Config.Bind("Reload", "Mag60ReloadSpeed", 0.75f,
-                new ConfigDescription("Reload and mag-check animation speed with the 60-round magazine. 1 is the stock speed.",
+            ReloadSpeed = Config.Bind(
+                "Reload",
+                "Mag60ReloadSpeed",
+                0.75f,
+                new ConfigDescription(
+                    "Reload and mag-check animation speed with the 60-round magazine. 1 is the stock speed.",
                     new AcceptableValueRange<float>(0.3f, 1f)));
             new StartPatch().Enable();
             new ResetPatch().Enable();
@@ -30,10 +34,14 @@ namespace MP7ExtendedMag.Client
         protected override MethodBase GetTargetMethod() =>
             typeof(Player.FirearmController.ReloadExternalMagOperation)
                 .GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
-                .First(m => m.Name == "Start" && m.GetParameters().Length == 2 && m.GetParameters()[0].ParameterType == typeof(Player.FirearmController.ReloadExternalMagResult));
+                .First(m => m.Name == "Start"
+                    && m.GetParameters().Length == 2
+                    && m.GetParameters()[0].ParameterType == typeof(Player.FirearmController.ReloadExternalMagResult));
 
         [PatchPostfix]
-        private static void Postfix(Player.FirearmController.ReloadExternalMagOperation __instance, Player.FirearmController.ReloadExternalMagResult reloadExternalMagResult)
+        private static void Postfix(
+            Player.FirearmController.ReloadExternalMagOperation __instance,
+            Player.FirearmController.ReloadExternalMagResult reloadExternalMagResult)
         {
             var mag = reloadExternalMagResult?.NextMagazine;
             var c = __instance.Controller;
@@ -69,7 +77,8 @@ namespace MP7ExtendedMag.Client
             var c = __instance;
             var mag = c?.Item?.GetCurrentMagazine();
             if (mag == null || mag.TemplateId != Plugin.Mag60 || c._buffInfo == null) return;
-            c.FirearmsAnimator.SetSpeedParameters(c._buffInfo.ReloadSpeed * Plugin.ReloadSpeed.Value, c._buffInfo.SwapSpeed);
+            c.FirearmsAnimator.SetSpeedParameters(
+                c._buffInfo.ReloadSpeed * Plugin.ReloadSpeed.Value, c._buffInfo.SwapSpeed);
         }
     }
 }

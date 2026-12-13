@@ -1,10 +1,10 @@
+using MP7ExtendedMag.Models;
 using SPTarkov.Common.Models.Logging;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Spt.Tables;
-using MP7ExtendedMag.Models;
 
 namespace MP7ExtendedMag;
 

@@ -2,7 +2,7 @@ using System.Text.Json.Nodes;
 
 namespace MP7ExtendedMag.Models;
 
-// One new item, from config/attachments/*.json. See README.md for every field.
+// One new item, from config/attachments/*.json. Property names match the JSON keys.
 public class AttachmentDef
 {
     public string Id { get; set; } = "";
