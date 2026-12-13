@@ -6,7 +6,7 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <RootNamespace>MP7ExtendedMag</RootNamespace>
     <AssemblyName>MP7ExtendedMag</AssemblyName>
-    <Version>0.1.0</Version>
+    <Version>1.0.0</Version>
     <Authors>20fpsguy</Authors>
     <Nullable>enable</Nullable>
     <!-- Untested mod: deploy to the test install, never the play install. -->

@@ -4,7 +4,8 @@
   <PropertyGroup>
     <AssemblyName>MP7ExtendedMag.Client</AssemblyName>
     <RootNamespace>MP7ExtendedMag.Client</RootNamespace>
-    <AssemblyVersion>0.1.0</AssemblyVersion>
+    <AssemblyVersion>1.0.0</AssemblyVersion>
+    <Version>1.0.0</Version>
     <Nullable>disable</Nullable>
     <Deterministic>true</Deterministic>
     <!-- Untested: test install only. -->
