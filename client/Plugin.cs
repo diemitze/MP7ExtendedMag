@@ -8,7 +8,7 @@ using SPT.Reflection.Patching;
 
 namespace MP7ExtendedMag.Client
 {
-    [BepInPlugin("com.20fpsguy.mp7extendedmag", "MP7ExtendedMag.Client", "1.0.1")]
+    [BepInPlugin("com.20fpsguy.mp7extendedmag", "MP7ExtendedMag.Client", "1.0.2")]
     public class Plugin : BaseUnityPlugin
     {
         internal const string Mag60 = "bb16a44aa61800ad2a1186fd";

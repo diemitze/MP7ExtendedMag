@@ -8,6 +8,7 @@
   "fleaPrice": 32000,
   "bundle": "mp7extendedmag/mag_mp7_hk_46x30_60.bundle",
   "capacity": 60,
+  "fitsLikeClone": true, // every gun that takes the 40-round, including other mods' MP7 variants
   "props": {
     "Width": 1,
     "Weight": 0.32,

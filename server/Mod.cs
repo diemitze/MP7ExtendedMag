@@ -35,6 +35,22 @@ public record ModMetadata : IModMetadata
     public bool HasPrepatcher { get; init; }
 }
 
+[Injectable(InjectionType.Singleton)]
+public class AttachmentLoaderHolder
+{
+    public AttachmentLoader? Loader { get; set; }
+}
+
+[Injectable(TypePriority = OnLoadOrder.PostLoad + 100000)]
+public class LateFitter(AttachmentLoaderHolder holder) : IOnLoad
+{
+    public Task OnLoadAsync(CancellationToken cancellationToken)
+    {
+        holder.Loader?.LateFit();
+        return Task.CompletedTask;
+    }
+}
+
 // Below SaveCallbacks so CustomItemService still accepts new items, and below
 // HandbookCallbacks so the handbook entries land before it caches.
 [Injectable(TypePriority = OnLoadOrder.HandbookCallbacks - 10)]
@@ -43,6 +59,7 @@ public class AttachmentLoader(
     TemplateTable templateTable,
     TradersTable tradersTable,
     LootInjector lootInjector,
+    AttachmentLoaderHolder holder,
     JsonUtil jsonUtil,
     ModHelper modHelper,
     ISptLogger<AttachmentLoader> logger) : IOnLoad
@@ -81,6 +98,7 @@ public class AttachmentLoader(
 
     public Task OnLoadAsync(CancellationToken cancellationToken)
     {
+        holder.Loader = this;
         // An unhandled throw here stops the server, so nothing escapes.
         try
         {
@@ -134,6 +152,27 @@ public class AttachmentLoader(
         }
 
         return result;
+    }
+
+    // Other mods (trader weapon variants, e.g. ISB Aishi) clone the vanilla guns after this loader
+    // runs, so their magazine filters miss the new item. Re-run once everything else has loaded.
+    internal void LateFit()
+    {
+        try
+        {
+            _modDir = modHelper.GetAbsolutePathToModFolder(Assembly.GetExecutingAssembly());
+            foreach (var def in Load<AttachmentDef>("attachments").Where(d => d.Enabled && d.FitsLikeClone))
+            {
+                if (templateTable.Items.ContainsKey(def.Id))
+                {
+                    FitLikeClone(def.Id, def.CloneFrom);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            logger.Error($"{Tag} late fit failed: {ex}");
+        }
     }
 
     private bool Create(AttachmentDef def)
@@ -255,7 +294,7 @@ public class AttachmentLoader(
         return (p?.Slots ?? []).Concat(p?.Chambers ?? []).Concat(p?.Cartridges ?? []);
     }
 
-    private void FitLikeClone(string newTpl, string donorTpl)
+    internal void FitLikeClone(string newTpl, string donorTpl)
     {
         MongoId donor = donorTpl;
         MongoId added = newTpl;
@@ -263,13 +302,13 @@ public class AttachmentLoader(
         {
             foreach (var filter in AllSlots(other).SelectMany(s => s.Properties?.Filters ?? []))
             {
-                if (filter.Filter?.Contains(donor) == true)
+                if (filter.Filter?.Contains(donor) == true && !filter.Filter.Contains(added))
                 {
                     filter.Filter.Add(added);
                 }
             }
 
-            if (other.Properties?.ConflictingItems?.Contains(donor) == true)
+            if (other.Properties?.ConflictingItems?.Contains(donor) == true && !other.Properties.ConflictingItems.Contains(added))
             {
                 other.Properties.ConflictingItems.Add(added);
             }
@@ -314,7 +353,11 @@ public class AttachmentLoader(
         }
 
         filter.Filter ??= [];
-        filter.Filter.Add(tpl);
+        if (!filter.Filter.Contains(tpl))
+        {
+            filter.Filter.Add(tpl);
+        }
+
         return true;
     }
 
