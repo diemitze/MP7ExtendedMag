@@ -1,14 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <Import Project="..\..\..\ported-4.1\Spt41.Client.props" />
+  <Import Project="..\Spt50.Client.props" />
 
   <PropertyGroup>
     <AssemblyName>MP7ExtendedMag.Client</AssemblyName>
     <RootNamespace>MP7ExtendedMag.Client</RootNamespace>
-    <AssemblyVersion>1.0.2</AssemblyVersion>
-    <Version>1.0.2</Version>
-    <Nullable>disable</Nullable>
+    <Version>2.0.0</Version>
     <Deterministic>true</Deterministic>
-    <!-- Untested: test install only. -->
-    <Spt41DeployDir>D:\SPT 4.1 dev</Spt41DeployDir>
   </PropertyGroup>
 </Project>

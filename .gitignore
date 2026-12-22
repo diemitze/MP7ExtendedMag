@@ -20,3 +20,5 @@ previews/*
 !previews/page/
 previews/page/*
 !previews/page/*.png
+!Spt50.Client.props
+!Spt50.Server.props

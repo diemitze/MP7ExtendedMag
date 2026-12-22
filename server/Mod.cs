@@ -27,7 +27,7 @@ public record ModMetadata : IModMetadata
     public List<string>? Contributors { get; init; }
     public SemanticVersioning.Version Version { get; init; } =
         new(typeof(ModMetadata).Assembly.GetName().Version!.ToString(3));
-    public Range SptVersion { get; init; } = new("~4.1.0");
+    public Range SptVersion { get; init; } = new("~5.0.0");
     public List<string>? Incompatibilities { get; init; }
     public Dictionary<string, Range>? ModDependencies { get; init; }
     public string? Url { get; init; }
@@ -51,9 +51,8 @@ public class LateFitter(AttachmentLoaderHolder holder) : IOnLoad
     }
 }
 
-// Below SaveCallbacks so CustomItemService still accepts new items, and below
-// HandbookCallbacks so the handbook entries land before it caches.
-[Injectable(TypePriority = OnLoadOrder.HandbookCallbacks - 10)]
+// Items have to exist before profiles load, or 5.0 stashes them away as missing.
+[Injectable(TypePriority = OnLoadOrder.Preload)]
 public class AttachmentLoader(
     CustomItemService customItemService,
     TemplateTable templateTable,
